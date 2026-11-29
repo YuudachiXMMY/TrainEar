@@ -181,6 +181,7 @@ export function handleFretAct(act: string, btn: DatasetLike): void;
 export function renderFretQuiz(): string;
 export function fretAfterRender(): void;
 export function isFretMode(k: string): boolean;
+export function fretSettingsHtml(modeKey: string): string;
 
 /* ---------------- 音频引擎（audio.js） ---------------- */
 export interface SampleEntry {
