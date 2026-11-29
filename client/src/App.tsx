@@ -15,8 +15,10 @@ import { LessonScreen } from "./screens/LessonScreen";
 import { WarmupScreen } from "./screens/WarmupScreen";
 import { AuthScreen } from "./screens/AuthScreen";
 import { SourcesScreen } from "./screens/SourcesScreen";
+import { FretSettingsScreen } from "./screens/FretSettingsScreen";
+import { SoundSettingsScreen } from "./screens/SoundSettingsScreen";
 
-type Overlay = "quiz" | "lesson" | "warmup" | "auth" | "sources" | null;
+type Overlay = "quiz" | "lesson" | "warmup" | "auth" | "sources" | "fretboard" | "sound" | null;
 
 export default function App() {
   const [tab, setTab] = useState<TabId>("home");
@@ -156,6 +158,8 @@ export default function App() {
             }}
           />
         )}
+        {overlay === "fretboard" && <FretSettingsScreen onBack={closeOverlay} />}
+        {overlay === "sound" && <SoundSettingsScreen onBack={closeOverlay} />}
 
         {overlay === null && tab === "home" && (
           <HomeView data={homeData} onStart={startSession} onViewAll={() => setTab("practice")} />
@@ -182,9 +186,11 @@ export default function App() {
               } else if (id === "sources") {
                 AE.stopAll();
                 setOverlay("sources");
+              } else if (id === "fretboard") {
+                setOverlay("fretboard");
+              } else if (id === "sound") {
+                setOverlay("sound");
               }
-              // "调弦与指板"/"声音与节拍器"：旧版是首页练耳设置折叠面板里的内嵌设置项，
-              // 不在本次"未覆盖页面换皮"六屏范围内，留作后续步骤的 TODO。
             }}
           />
         )}
