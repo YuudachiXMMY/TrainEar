@@ -14,6 +14,7 @@ export const MODE_COLOR_HEX: Record<string, string> = {
   dh: "#8fbf3f",
   ph: "#c26bd6",
   bl: "#8a9bb0",
+  cf: "#6f9cf0",
 };
 
 export type ModeCategory = "练耳" | "指板" | "乐理";
@@ -29,6 +30,7 @@ export const MODE_CATEGORY: Record<string, ModeCategory> = {
   dh: "乐理",
   ph: "乐理",
   bl: "乐理",
+  cf: "乐理",
 };
 
 export const MODE_ICON: Record<ModeCategory, IconName> = {

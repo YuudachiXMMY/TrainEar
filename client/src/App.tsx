@@ -17,8 +17,9 @@ import { AuthScreen } from "./screens/AuthScreen";
 import { SourcesScreen } from "./screens/SourcesScreen";
 import { FretSettingsScreen } from "./screens/FretSettingsScreen";
 import { SoundSettingsScreen } from "./screens/SoundSettingsScreen";
+import { MistakeBookScreen } from "./screens/MistakeBookScreen";
 
-type Overlay = "quiz" | "lesson" | "warmup" | "auth" | "sources" | "fretboard" | "sound" | null;
+type Overlay = "quiz" | "lesson" | "warmup" | "auth" | "sources" | "fretboard" | "sound" | "mistakes" | null;
 
 export default function App() {
   const [tab, setTab] = useState<TabId>("home");
@@ -160,6 +161,7 @@ export default function App() {
         )}
         {overlay === "fretboard" && <FretSettingsScreen onBack={closeOverlay} />}
         {overlay === "sound" && <SoundSettingsScreen onBack={closeOverlay} />}
+        {overlay === "mistakes" && <MistakeBookScreen onBack={closeOverlay} />}
 
         {overlay === null && tab === "home" && (
           <HomeView data={homeData} onStart={startSession} onViewAll={() => setTab("practice")} />
@@ -175,6 +177,7 @@ export default function App() {
             stats={profileStats}
             settings={[
               { id: "account", label: "账号与云同步" },
+              { id: "mistakes", label: "错题本" },
               { id: "fretboard", label: "调弦与指板" },
               { id: "sources", label: "自定义音源" },
               { id: "sound", label: "声音与节拍器" },
@@ -183,6 +186,8 @@ export default function App() {
               if (id === "account") {
                 AE.stopAll();
                 setOverlay("auth");
+              } else if (id === "mistakes") {
+                setOverlay("mistakes");
               } else if (id === "sources") {
                 AE.stopAll();
                 setOverlay("sources");
