@@ -11,6 +11,7 @@ import {
   type EngineLevel,
 } from "./engine/index.js";
 import { categoryOf, colorOf, iconOf, type ModeCategory } from "./modeColors";
+import type { IconName } from "./icons";
 import type { HomeData, StageItem, WeekItem } from "./views/HomeView";
 import type { PracticeItem } from "./views/PracticeView";
 import type { LessonItem } from "./views/LessonsView";
@@ -150,6 +151,38 @@ export function getHomeData(): HomeData {
     weekAccuracyPct,
     insightText,
   };
+}
+
+export interface MistakeGroup {
+  modeKey: string;
+  title: string;
+  color: string;
+  icon: IconName;
+  total: number;
+  items: { label: string; count: number }[];
+}
+
+// 错题本：S.data.conf 由 recordAnswer()（engine/state.js）在每次答错时累加写入，
+// 按关卡前缀分组，value 是「正确答案+听成/认成+错误答案」→次数的混淆矩阵，这里只负责排序展示。
+export function getMistakeGroups(): MistakeGroup[] {
+  return Object.entries(S.data.conf as Record<string, Record<string, number>>)
+    .map(([modeKey, confMap]) => {
+      const mode = MODES[modeKey];
+      const items = Object.entries(confMap)
+        .map(([label, count]) => ({ label, count }))
+        .sort((a, b) => b.count - a.count);
+      const total = items.reduce((sum, it) => sum + it.count, 0);
+      return {
+        modeKey,
+        title: mode?.name || modeKey,
+        color: colorOf(modeKey),
+        icon: iconOf(modeKey),
+        total,
+        items,
+      };
+    })
+    .filter((g) => g.total > 0)
+    .sort((a, b) => b.total - a.total);
 }
 
 export function getProfileStats(): ProfileStat[] {
